@@ -1,0 +1,32 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Model checkpoints & large binaries
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.npy
+*.npz
+
+# Datasets, caches & raw per-clip dumps
+assets/
+datasets/
+results/
+results_*/
+!results_summary/
+runs/
+*.zip
+*.tar
+*.tar.gz
+
+# OS & editor artifacts
+.DS_Store
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,30 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.8.0+cu129",
+  "detector_car_score": 0.5,
+  "first_frame_match_iou": 0.5,
+  "association": "greedy one-to-one maximum positive box IoU",
+  "gate_margin": "assigned box IoU minus highest competing detection IoU",
+  "gate_grid": [
+    {
+      "name": "loose",
+      "confidence": 0.55,
+      "overlap": 0.3,
+      "margin": 0.05
+    },
+    {
+      "name": "medium",
+      "confidence": 0.65,
+      "overlap": 0.45,
+      "margin": 0.1
+    },
+    {
+      "name": "strict",
+      "confidence": 0.75,
+      "overlap": 0.6,
+      "margin": 0.15
+    }
+  ],
+  "scoring": "annotated visible target frames excluding all scheduled prompt frames and ignore regions",
+  "latency": "decoded clip initialization, measured detector calls, propagation, and restarts; excludes model loading, JPEG staging, evaluation, and result writing"
+}

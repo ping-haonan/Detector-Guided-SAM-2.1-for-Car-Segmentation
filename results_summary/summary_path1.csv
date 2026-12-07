@@ -1,0 +1,5 @@
+variant,k,clips,target_tracks,initialization_recall,mean_iou_initialized,mean_target_iou,missed_initializations,false_positive_tracks,restarts,restarts_with_known_identities,wrong_car_assignments,end_to_end_ms_per_frame
+frcnn_large_band_k5,5,33,40,0.975,0.8682865230091287,0.8465793599339004,1,94,220,55,2,97.78116658960899
+fusion_large_a,10,33,40,0.975,0.8726485016712391,0.8508322891294581,1,94,0,0,0,92.61430197417552
+fusion_large_band_k5,5,33,40,0.975,0.8687235826035045,0.8470054930384171,1,94,177,31,2,104.41188596153133
+fusion_large_recovery_k5,5,33,40,0.975,0.8686612843430527,0.8469447522344765,1,94,203,36,6,104.34609062503269

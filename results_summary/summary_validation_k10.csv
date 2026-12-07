@@ -1,0 +1,4 @@
+variant,k,clips,target_tracks,initialization_recall,mean_iou_initialized,mean_target_iou,missed_initializations,false_positive_tracks,restarts,restarts_with_known_identities,wrong_car_assignments,end_to_end_ms_per_frame
+lora_a,10,33,40,0.975,0.8626469104511929,0.8410807376899129,1,94,0,0,0,72.70694935831261
+lora_c,10,33,40,0.975,0.8658893073176634,0.8442420746347217,1,94,726,456,28,73.42300795916216
+lora_oracle_a,10,33,40,1.0,0.8546098340134588,0.8546098340134588,0,0,0,0,0,54.38781101876385

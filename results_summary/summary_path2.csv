@@ -1,0 +1,4 @@
+variant,k,small_iou,neighbor_iou,visgap_iou,clips,target_tracks,initialization_recall,mean_iou_initialized,mean_target_iou,missed_initializations,false_positive_tracks,restarts,restarts_with_known_identities,wrong_car_assignments,end_to_end_ms_per_frame
+temporal_lora_frcnn_large_a,10,-1.0,-1.0,-1.0,33,40,0.975,0.8763926319697121,0.8544828161704693,1,94,0,0,0,111.14624755093925
+temporal_lora_fusion_large_a,10,-1.0,-1.0,-1.0,33,40,0.975,0.8806075769681174,0.8585923875439148,1,94,0,0,0,128.61107763572815
+temporal_lora_oracle_large_a,10,-1.0,-1.0,-1.0,33,40,1.0,0.8759890984554648,0.8759890984554648,0,0,0,0,0,84.84764832781913
