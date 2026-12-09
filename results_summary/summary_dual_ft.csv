@@ -1,2 +1,0 @@
-variant,k,small_iou,neighbor_iou,visgap_iou,clips,target_tracks,initialization_recall,mean_iou_initialized,mean_target_iou,missed_initializations,false_positive_tracks,restarts,restarts_with_known_identities,wrong_car_assignments,end_to_end_ms_per_frame
-yolo_kitti_ignmask_temporal_lora_large_a,10,0.8409159452024499,0.9074297859576818,0.7011519511430411,33,40,0.975,0.8743953994654213,0.8525355144787856,1,67,0,0,0,86.06178442327187

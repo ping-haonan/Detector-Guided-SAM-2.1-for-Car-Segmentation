@@ -22,16 +22,15 @@ We address both failure modes with a two-stage framework requiring **zero mid-vi
 
 ## Main Results (KITTI-MOTS Held-Out Validation: 33 Clips, 40 Targets)
 
-| Method | Mean IoU (%) | Δ vs. Tiny A | Init IoU (39 Targets) | Recall | Crowded Neighbor IoU |
+| Method | Mean IoU (%) | Δ vs. Baseline | Init IoU (39 Targets) | Recall | Crowded Neighbor IoU |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Tiny A (FRCNN + SAM 2.1-Tiny Baseline) | 84.41 | — | 86.57 | 39/40 | 86.36 |
+| FRCNN + SAM 2.1-Tiny (Baseline) | 84.41 | — | 86.57 | 39/40 | 86.36 |
 | Tiny + Single-Frame LoRA (Decoder Only) | 84.11 | −0.30 | 86.26 | 39/40 | 87.20 |
-| FRCNN + Frozen SAM 2.1-Large A | 84.86 | +0.45 | 87.03 | 39/40 | 89.46 |
-| Path 1: Dual-Det Fusion + Frozen Large A | 85.08 | +0.67 | 87.26 | 39/40 | 90.02 |
+| FRCNN + Frozen SAM 2.1-Large | 84.86 | +0.45 | 87.03 | 39/40 | 89.46 |
+| Path 1: Dual-Det Fusion + Frozen Large | 85.08 | +0.67 | 87.26 | 39/40 | 90.02 |
 | Path 1 + Band-Gate Hard Restart ($K=5$) | 84.70 | +0.29 | 86.87 | 39/40 | 90.08 |
-| Path 2: FRCNN + Temporal LoRA Large A | 85.45 | +1.04 | 87.64 | 39/40 | 89.77 |
+| Path 2: FRCNN + Temporal LoRA Large | 85.45 | +1.04 | 87.64 | 39/40 | 89.77 |
 | **Path 1+2: Dual-Det + Temporal LoRA (Ours)** | **85.86** | **+1.45** | **88.06** | **39/40** | **90.71** |
-| *Optional 1-Det*: Ignore-Masked KITTI-YOLO + Temp. LoRA | 85.25 | +0.84 | 87.44 | 39/40 | 90.74 |
 | *Oracle*: GT Box + Frozen SAM 2.1-Large | 87.55 | +3.14 | 87.49* | 40/40 | 89.84 |
 
 *\*On the 39 detector-initialized targets, our Path 1+2 system (**88.06%**) surpasses Frozen SAM 2.1-Large given exact ground-truth frame-0 boxes (**87.49%**, +0.57%). The sole missed target is a $19 \times 32\text{px}$ right-border sliver at $t=0$.*
@@ -57,9 +56,7 @@ We address both failure modes with a two-stage framework requiring **zero mid-vi
 │   ├── train_sam2_noise_decoder.py              # Single-frame Mask Decoder LoRA baseline
 │   ├── eval_sam2_finetuned.py                   # Single-frame LoRA evaluation
 │   ├── train_sam2_large_temporal_lora.py        # Path 2: Multi-Frame Temporal LoRA rollout training
-│   ├── eval_path2_temporal_lora.py              # Path 2 & Path 1+2 held-out validation evaluation
-│   ├── train_yolo11x_kitti_ignmask.py           # Optional: Neutral-gray ignore-masked YOLO11x KITTI FT
-│   └── eval_yolo_kitti_ignmask_temporal_lora.py # Optional: Single-detector KITTI-YOLO + Temp. LoRA eval
+│   └── eval_path2_temporal_lora.py              # Path 2 & Path 1+2 held-out validation evaluation
 ├── results_summary/                             # Lightweight CSV/JSON summary tables for verification
 ├── figures/                                     # Publication-ready architecture & result figures
 ├── requirements.txt
@@ -107,10 +104,6 @@ python train_sam2_large_temporal_lora.py
 
 # Evaluate Path 2 (FRCNN) and Path 1+2 (Dual-Det Fusion) on held-out validation
 python eval_path2_temporal_lora.py
-
-# Optional: Ignore-Masked KITTI-YOLO11x single-detector domain adaptation
-python train_yolo11x_kitti_ignmask.py
-python eval_yolo_kitti_ignmask_temporal_lora.py
 ```
 
 ---
