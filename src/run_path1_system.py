@@ -322,7 +322,13 @@ def main():
                 rc[k] = rc.get(k, 0) + v
         row = dict(variant=name, k=period, **agg)
         summary_rows.append(row)
-        print(f"DONE {name}: mean_iou={agg['mean_target_iou']:.4f} init_iou={agg['mean_iou_initialized']:.4f} recall={agg['initialization_recall']:.4f} fp={agg['false_positive_tracks']} restarts={agg['corrections_total']} wrong={agg['wrong_identity_corrections']} reasons={rc}", flush=True)
+        print(
+            f"DONE {name}: mean_iou={agg['mean_target_iou']:.4f} "
+            f"init_iou={agg['mean_iou_initialized']:.4f} "
+            f"recall={agg['initialization_recall']:.4f} fp={agg['false_positive_tracks']} "
+            f"restarts={agg['restarts']} wrong={agg['wrong_car_assignments']} reasons={rc}",
+            flush=True,
+        )
 
     write_summary(args.output, "summary_path1", summary_rows)
     print(f"=== ALL PATH 1 RUNS COMPLETE in {wall}s ===", flush=True)

@@ -116,9 +116,6 @@ def main():
             f"SUMMARY {name}: mean_iou={agg['mean_target_iou']:.4f} "
             f"init_iou={agg['mean_iou_initialized']:.4f} "
             f"recall={agg['initialization_recall']:.4f} "
-            f"small={agg['small_target_iou']:.4f} "
-            f"neighbor={agg['crowded_neighbor_iou']:.4f} "
-            f"visgap={agg['visibility_gap_iou']:.4f} "
             f"fp={agg['false_positive_tracks']} "
             f"ms/f={agg['end_to_end_ms_per_frame']:.1f}",
             flush=True,

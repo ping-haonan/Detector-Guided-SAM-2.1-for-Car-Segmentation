@@ -1,0 +1,791 @@
+{
+  "seed": 535,
+  "task": "single-car, first-visible-frame box only",
+  "eligibility": "initial area >= 200 pixels and >= 30 annotated visible frames in a <= 100-frame clip",
+  "splits": {
+    "train": [
+      {
+        "seq": "0000",
+        "obj": 1006,
+        "start": 117,
+        "end": 153,
+        "visible_frames": 35,
+        "initial_box_xyxy": [
+          737.0,
+          188.0,
+          809.0,
+          238.0
+        ]
+      },
+      {
+        "seq": "0001",
+        "obj": 1072,
+        "start": 285,
+        "end": 384,
+        "visible_frames": 34,
+        "initial_box_xyxy": [
+          696.0,
+          169.0,
+          712.0,
+          196.0
+        ]
+      },
+      {
+        "seq": "0003",
+        "obj": 1000,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 76,
+        "initial_box_xyxy": [
+          895.0,
+          207.0,
+          1242.0,
+          375.0
+        ]
+      },
+      {
+        "seq": "0004",
+        "obj": 1002,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          805.0,
+          165.0,
+          954.0,
+          251.0
+        ]
+      },
+      {
+        "seq": "0005",
+        "obj": 1003,
+        "start": 28,
+        "end": 127,
+        "visible_frames": 35,
+        "initial_box_xyxy": [
+          360.0,
+          174.0,
+          390.0,
+          189.0
+        ]
+      },
+      {
+        "seq": "0009",
+        "obj": 1064,
+        "start": 229,
+        "end": 328,
+        "visible_frames": 44,
+        "initial_box_xyxy": [
+          549.0,
+          177.0,
+          571.0,
+          210.0
+        ]
+      },
+      {
+        "seq": "0011",
+        "obj": 1022,
+        "start": 120,
+        "end": 219,
+        "visible_frames": 38,
+        "initial_box_xyxy": [
+          659.0,
+          174.0,
+          700.0,
+          202.0
+        ]
+      },
+      {
+        "seq": "0012",
+        "obj": 1001,
+        "start": 0,
+        "end": 77,
+        "visible_frames": 66,
+        "initial_box_xyxy": [
+          460.0,
+          182.0,
+          567.0,
+          217.0
+        ]
+      },
+      {
+        "seq": "0015",
+        "obj": 1023,
+        "start": 294,
+        "end": 375,
+        "visible_frames": 52,
+        "initial_box_xyxy": [
+          417.0,
+          173.0,
+          445.0,
+          193.0
+        ]
+      },
+      {
+        "seq": "0019",
+        "obj": 1003,
+        "start": 23,
+        "end": 122,
+        "visible_frames": 66,
+        "initial_box_xyxy": [
+          547.0,
+          160.0,
+          575.0,
+          182.0
+        ]
+      },
+      {
+        "seq": "0020",
+        "obj": 1088,
+        "start": 523,
+        "end": 622,
+        "visible_frames": 45,
+        "initial_box_xyxy": [
+          529.0,
+          177.0,
+          546.0,
+          203.0
+        ]
+      },
+      {
+        "seq": "0000",
+        "obj": 1009,
+        "start": 120,
+        "end": 153,
+        "visible_frames": 34,
+        "initial_box_xyxy": [
+          660.0,
+          183.0,
+          717.0,
+          224.0
+        ]
+      },
+      {
+        "seq": "0001",
+        "obj": 1063,
+        "start": 217,
+        "end": 316,
+        "visible_frames": 81,
+        "initial_box_xyxy": [
+          0.0,
+          189.0,
+          31.0,
+          213.0
+        ]
+      },
+      {
+        "seq": "0003",
+        "obj": 1004,
+        "start": 55,
+        "end": 143,
+        "visible_frames": 31,
+        "initial_box_xyxy": [
+          248.0,
+          180.0,
+          288.0,
+          201.0
+        ]
+      },
+      {
+        "seq": "0004",
+        "obj": 1007,
+        "start": 22,
+        "end": 121,
+        "visible_frames": 33,
+        "initial_box_xyxy": [
+          1082.0,
+          182.0,
+          1116.0,
+          210.0
+        ]
+      },
+      {
+        "seq": "0005",
+        "obj": 1009,
+        "start": 68,
+        "end": 167,
+        "visible_frames": 49,
+        "initial_box_xyxy": [
+          366.0,
+          174.0,
+          386.0,
+          188.0
+        ]
+      },
+      {
+        "seq": "0009",
+        "obj": 1048,
+        "start": 190,
+        "end": 289,
+        "visible_frames": 46,
+        "initial_box_xyxy": [
+          690.0,
+          169.0,
+          722.0,
+          198.0
+        ]
+      },
+      {
+        "seq": "0011",
+        "obj": 1044,
+        "start": 175,
+        "end": 274,
+        "visible_frames": 99,
+        "initial_box_xyxy": [
+          530.0,
+          173.0,
+          556.0,
+          187.0
+        ]
+      },
+      {
+        "seq": "0012",
+        "obj": 1003,
+        "start": 0,
+        "end": 77,
+        "visible_frames": 74,
+        "initial_box_xyxy": [
+          656.0,
+          181.0,
+          691.0,
+          208.0
+        ]
+      },
+      {
+        "seq": "0015",
+        "obj": 1018,
+        "start": 67,
+        "end": 166,
+        "visible_frames": 99,
+        "initial_box_xyxy": [
+          463.0,
+          171.0,
+          492.0,
+          194.0
+        ]
+      }
+    ],
+    "val": [
+      {
+        "seq": "0002",
+        "obj": 1001,
+        "start": 25,
+        "end": 124,
+        "visible_frames": 93,
+        "initial_box_xyxy": [
+          709.0,
+          175.0,
+          727.0,
+          190.0
+        ]
+      },
+      {
+        "seq": "0006",
+        "obj": 1008,
+        "start": 53,
+        "end": 152,
+        "visible_frames": 36,
+        "initial_box_xyxy": [
+          1209.0,
+          247.0,
+          1242.0,
+          320.0
+        ]
+      },
+      {
+        "seq": "0007",
+        "obj": 1050,
+        "start": 482,
+        "end": 581,
+        "visible_frames": 34,
+        "initial_box_xyxy": [
+          650.0,
+          184.0,
+          674.0,
+          217.0
+        ]
+      },
+      {
+        "seq": "0008",
+        "obj": 1015,
+        "start": 238,
+        "end": 337,
+        "visible_frames": 31,
+        "initial_box_xyxy": [
+          734.0,
+          184.0,
+          785.0,
+          205.0
+        ]
+      },
+      {
+        "seq": "0010",
+        "obj": 1018,
+        "start": 134,
+        "end": 233,
+        "visible_frames": 31,
+        "initial_box_xyxy": [
+          805.0,
+          172.0,
+          825.0,
+          186.0
+        ]
+      },
+      {
+        "seq": "0013",
+        "obj": 1067,
+        "start": 83,
+        "end": 182,
+        "visible_frames": 30,
+        "initial_box_xyxy": [
+          454.0,
+          176.0,
+          498.0,
+          199.0
+        ]
+      },
+      {
+        "seq": "0014",
+        "obj": 1016,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 52,
+        "initial_box_xyxy": [
+          521.0,
+          167.0,
+          552.0,
+          184.0
+        ]
+      },
+      {
+        "seq": "0016",
+        "obj": 1000,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          1126.0,
+          188.0,
+          1224.0,
+          236.0
+        ]
+      },
+      {
+        "seq": "0018",
+        "obj": 1001,
+        "start": 54,
+        "end": 153,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          569.0,
+          174.0,
+          597.0,
+          194.0
+        ]
+      },
+      {
+        "seq": "0002",
+        "obj": 1005,
+        "start": 52,
+        "end": 151,
+        "visible_frames": 86,
+        "initial_box_xyxy": [
+          890.0,
+          168.0,
+          931.0,
+          179.0
+        ]
+      },
+      {
+        "seq": "0006",
+        "obj": 1001,
+        "start": 4,
+        "end": 103,
+        "visible_frames": 43,
+        "initial_box_xyxy": [
+          1219.0,
+          196.0,
+          1242.0,
+          217.0
+        ]
+      },
+      {
+        "seq": "0007",
+        "obj": 1013,
+        "start": 137,
+        "end": 236,
+        "visible_frames": 30,
+        "initial_box_xyxy": [
+          511.0,
+          184.0,
+          539.0,
+          221.0
+        ]
+      },
+      {
+        "seq": "0008",
+        "obj": 1008,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          611.0,
+          180.0,
+          632.0,
+          197.0
+        ]
+      },
+      {
+        "seq": "0010",
+        "obj": 1019,
+        "start": 132,
+        "end": 231,
+        "visible_frames": 30,
+        "initial_box_xyxy": [
+          813.0,
+          165.0,
+          839.0,
+          182.0
+        ]
+      },
+      {
+        "seq": "0014",
+        "obj": 1008,
+        "start": 63,
+        "end": 105,
+        "visible_frames": 42,
+        "initial_box_xyxy": [
+          999.0,
+          183.0,
+          1047.0,
+          224.0
+        ]
+      },
+      {
+        "seq": "0016",
+        "obj": 1002,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          963.0,
+          186.0,
+          1065.0,
+          232.0
+        ]
+      },
+      {
+        "seq": "0018",
+        "obj": 1006,
+        "start": 68,
+        "end": 167,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          590.0,
+          171.0,
+          612.0,
+          190.0
+        ]
+      },
+      {
+        "seq": "0002",
+        "obj": 1016,
+        "start": 82,
+        "end": 181,
+        "visible_frames": 72,
+        "initial_box_xyxy": [
+          601.0,
+          177.0,
+          622.0,
+          190.0
+        ]
+      },
+      {
+        "seq": "0006",
+        "obj": 1007,
+        "start": 41,
+        "end": 140,
+        "visible_frames": 37,
+        "initial_box_xyxy": [
+          1223.0,
+          238.0,
+          1242.0,
+          270.0
+        ]
+      },
+      {
+        "seq": "0007",
+        "obj": 1039,
+        "start": 399,
+        "end": 498,
+        "visible_frames": 40,
+        "initial_box_xyxy": [
+          662.0,
+          184.0,
+          690.0,
+          209.0
+        ]
+      },
+      {
+        "seq": "0008",
+        "obj": 1014,
+        "start": 320,
+        "end": 389,
+        "visible_frames": 70,
+        "initial_box_xyxy": [
+          0.0,
+          310.0,
+          132.0,
+          375.0
+        ]
+      },
+      {
+        "seq": "0010",
+        "obj": 1000,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          604.0,
+          176.0,
+          683.0,
+          235.0
+        ]
+      },
+      {
+        "seq": "0014",
+        "obj": 1000,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 52,
+        "initial_box_xyxy": [
+          480.0,
+          167.0,
+          513.0,
+          194.0
+        ]
+      },
+      {
+        "seq": "0016",
+        "obj": 1001,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          1054.0,
+          187.0,
+          1156.0,
+          225.0
+        ]
+      },
+      {
+        "seq": "0018",
+        "obj": 1003,
+        "start": 54,
+        "end": 153,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          616.0,
+          172.0,
+          639.0,
+          192.0
+        ]
+      },
+      {
+        "seq": "0002",
+        "obj": 1018,
+        "start": 153,
+        "end": 232,
+        "visible_frames": 58,
+        "initial_box_xyxy": [
+          583.0,
+          175.0,
+          602.0,
+          194.0
+        ]
+      },
+      {
+        "seq": "0006",
+        "obj": 1002,
+        "start": 36,
+        "end": 135,
+        "visible_frames": 46,
+        "initial_box_xyxy": [
+          1165.0,
+          314.0,
+          1242.0,
+          375.0
+        ]
+      },
+      {
+        "seq": "0007",
+        "obj": 1010,
+        "start": 119,
+        "end": 218,
+        "visible_frames": 30,
+        "initial_box_xyxy": [
+          657.0,
+          175.0,
+          696.0,
+          215.0
+        ]
+      },
+      {
+        "seq": "0014",
+        "obj": 1015,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 51,
+        "initial_box_xyxy": [
+          507.0,
+          169.0,
+          526.0,
+          190.0
+        ]
+      },
+      {
+        "seq": "0016",
+        "obj": 1003,
+        "start": 0,
+        "end": 99,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          605.0,
+          175.0,
+          637.0,
+          202.0
+        ]
+      },
+      {
+        "seq": "0018",
+        "obj": 1016,
+        "start": 238,
+        "end": 337,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          609.0,
+          180.0,
+          627.0,
+          205.0
+        ]
+      },
+      {
+        "seq": "0002",
+        "obj": 1015,
+        "start": 88,
+        "end": 187,
+        "visible_frames": 72,
+        "initial_box_xyxy": [
+          260.0,
+          183.0,
+          308.0,
+          204.0
+        ]
+      },
+      {
+        "seq": "0006",
+        "obj": 1003,
+        "start": 56,
+        "end": 155,
+        "visible_frames": 46,
+        "initial_box_xyxy": [
+          1104.0,
+          331.0,
+          1242.0,
+          375.0
+        ]
+      },
+      {
+        "seq": "0007",
+        "obj": 1025,
+        "start": 211,
+        "end": 310,
+        "visible_frames": 30,
+        "initial_box_xyxy": [
+          468.0,
+          174.0,
+          514.0,
+          217.0
+        ]
+      },
+      {
+        "seq": "0014",
+        "obj": 1006,
+        "start": 55,
+        "end": 105,
+        "visible_frames": 35,
+        "initial_box_xyxy": [
+          1168.0,
+          169.0,
+          1222.0,
+          196.0
+        ]
+      },
+      {
+        "seq": "0018",
+        "obj": 1002,
+        "start": 75,
+        "end": 174,
+        "visible_frames": 100,
+        "initial_box_xyxy": [
+          568.0,
+          174.0,
+          589.0,
+          198.0
+        ]
+      },
+      {
+        "seq": "0002",
+        "obj": 1017,
+        "start": 82,
+        "end": 181,
+        "visible_frames": 75,
+        "initial_box_xyxy": [
+          566.0,
+          176.0,
+          589.0,
+          191.0
+        ]
+      },
+      {
+        "seq": "0006",
+        "obj": 1005,
+        "start": 85,
+        "end": 184,
+        "visible_frames": 51,
+        "initial_box_xyxy": [
+          1165.0,
+          328.0,
+          1242.0,
+          375.0
+        ]
+      },
+      {
+        "seq": "0007",
+        "obj": 1032,
+        "start": 338,
+        "end": 437,
+        "visible_frames": 59,
+        "initial_box_xyxy": [
+          1189.0,
+          181.0,
+          1235.0,
+          210.0
+        ]
+      },
+      {
+        "seq": "0014",
+        "obj": 1005,
+        "start": 62,
+        "end": 105,
+        "visible_frames": 30,
+        "initial_box_xyxy": [
+          1079.0,
+          186.0,
+          1158.0,
+          231.0
+        ]
+      }
+    ]
+  }
+}

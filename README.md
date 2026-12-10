@@ -46,6 +46,7 @@ We address both failure modes with a two-stage framework requiring **zero mid-vi
 ```text
 .
 ├── src/
+│   ├── manifest.json                            # Fixed KITTI-MOTS development and validation targets
 │   ├── evaluation.py                            # KITTI-MOTS RLE decoding, matching, IoU & subgroup metrics
 │   ├── tracking.py                              # SAM 2.1 video predictor wrappers & propagation
 │   ├── fetch_kitti.py                           # KITTI-MOTS dataset staging utility
@@ -67,44 +68,109 @@ We address both failure modes with a two-stage framework requiring **zero mid-vi
 
 ## Setup & Reproduction
 
-### 1. Environment Installation
+### 1. Set up the environment
+
+Start from the repository root. Use Python 3.12 and a Linux machine with a CUDA-capable NVIDIA GPU that supports BF16. The experiments used an RTX 4090 with PyTorch 2.8.0 and torchvision 0.23.0 on CUDA 12.9.
+
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-# Install SAM 2.1 from the official Meta repository:
-pip install git+https://github.com/facebookresearch/sam2.git
+python -m pip install --upgrade pip
+python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu129
+python -m pip install -r requirements.txt
+SAM2_BUILD_CUDA=0 python -m pip install 'git+https://github.com/facebookresearch/sam2.git@2b90b9f5ceec907a1c18123530e92e794ad901a4'
+python -c 'import torch; from sam2.build_sam import build_sam2_video_predictor; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(), "A CUDA GPU with BF16 support is required"; print(torch.__version__, torch.cuda.get_device_name())'
 ```
 
-### 2. Data & Checkpoints
-Download the [KITTI-MOTS](https://www.vision.rwth-aachen.de/page/mots) training images + `instances_txt.zip`, and the official SAM 2.1 checkpoints (`sam2.1_hiera_tiny.pt`, `sam2.1_hiera_large.pt`) into `assets/`:
+### 2. Run a one-clip smoke test
+
+Run these commands from the repository root.
+
+```bash
+mkdir -p assets src/assets/kitti src/results_smoke
+curl -fL https://www.vision.rwth-aachen.de/media/resource_files/instances_txt.zip -o assets/instances_txt.zip
+curl -fL https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt -o assets/sam2.1_hiera_tiny.pt
+python - <<'PYTHON'
+import json
+from pathlib import Path
+
+manifest = json.loads(Path("src/manifest.json").read_text())
+first_target = manifest["splits"]["train"][0]
+smoke_manifest = {"splits": {"train": [first_target], "val": []}}
+Path("src/results_smoke/manifest.json").write_text(json.dumps(smoke_manifest))
+PYTHON
+python src/fetch_kitti.py src/results_smoke/manifest.json src/assets/kitti --workers 4
+(cd src && python run_experiment.py --smoke --output results_smoke)
+```
+
+The smoke test downloads 37 frames for the first development clip and writes the five Tiny baseline and restart variants to `src/results_smoke/summary_smoke.csv`.
+
+### 3. Stage the full experiment inputs
+
+Run from the repository root.
+
+```bash
+curl -fL https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt -o assets/sam2.1_hiera_large.pt
+python src/fetch_kitti.py src/manifest.json src/assets/kitti
+```
+
+The fetch command downloads the frame ranges listed in [`src/manifest.json`](src/manifest.json), which covers 20 development targets and 40 held-out targets across 33 validation clips. These frames are sufficient for the evaluation scripts. To train LoRA, also extract the complete left-camera training archive from the [KITTI-MOTS downloads](https://www.vision.rwth-aachen.de/page/mots) and place the sequence folders from `training/image_02/` directly under `src/assets/kitti/`. Training uses sequences `0000, 0001, 0003, 0004, 0005, 0009, 0011, 0012, 0020`. Checkpoint selection uses `0015, 0019`.
+
 ```text
 assets/
-├── kitti/                  # RGB sequences 0000..0020
-├── instances_txt.zip       # KITTI-MOTS RLE annotations
+├── instances_txt.zip
 ├── sam2.1_hiera_tiny.pt
 └── sam2.1_hiera_large.pt
+src/
+├── manifest.json
+└── assets/
+    └── kitti/
+        └── 0000/
+            └── 000117.png
 ```
-Our zero-leakage split uses 9 KITTI-MOTS train sequences (`0000, 0001, 0003, 0004, 0005, 0009, 0011, 0012, 0020`) for training, 2 sequences (`0015, 0019`) for model selection / early stopping, and the 33 held-out validation clips (40 targets) defined in `results_summary/protocol.json` strictly for final evaluation.
 
-### 3. Running Experiments
-Run commands from inside `src/`:
+TorchVision and Ultralytics fetch the pretrained detector weights on first use. Faster R-CNN and YOLO11x write their detection caches under `src/assets/`.
+
+### 4. Run the main experiments
+
+Run the Tiny baseline and Path 1 evaluation.
+
 ```bash
 cd src
-
-# Baseline (FRCNN + SAM 2.1-Tiny)
-python run_experiment.py
-
-# Path 1: Frame-0 Dual-Detector Hungarian Fusion + Frozen SAM 2.1-Large
+python run_experiment.py --main-only
 python run_path1_system.py
-
-# Path 2: Train Multi-Frame Temporal LoRA on SAM 2.1-Large (5 epochs, 6-frame rollout)
-python train_sam2_large_temporal_lora.py
-
-# Evaluate Path 2 (FRCNN) and Path 1+2 (Dual-Det Fusion) on held-out validation
-python eval_path2_temporal_lora.py
 ```
+
+For Path 2 training, also cache Faster R-CNN boxes at eligible rollout start frames. The training script uses a real detector box with 50% probability when a matching cached box is available. From `src/`, run the following after staging the full training sequences.
+
+```bash
+python - <<'PYTHON'
+from pathlib import Path
+
+import torch
+
+from evaluation import read_annotations
+from run_experiment import DetectorCache
+from train_sam2_large_temporal_lora import build_clip_pool
+
+sequences = ("0000", "0001", "0003", "0004", "0005", "0009", "0011", "0012", "0020")
+rgb = Path("assets/kitti")
+cache = Path("assets/detector")
+annotations = read_annotations(Path("../assets/instances_txt.zip"))
+clips = build_clip_pool(annotations, sequences, rgb, cache)
+start_frames = sorted({(clip["seq"], clip["frames"][0]) for clip in clips})
+assert start_frames, "No training clips found. Check src/assets/kitti."
+with torch.inference_mode():
+    detector = DetectorCache(cache, rgb)
+    for sequence, frame in start_frames:
+        detector.read(sequence, frame)
+PYTHON
+
+python train_sam2_large_temporal_lora.py
+python eval_path2_temporal_lora.py --ckpt results_temporal_lora/sam2.1_hiera_large_kitti_temporal_lora_best.pt
+```
+
+Use the best merged checkpoint for the reported evaluation. If no epoch beats the frozen model on the checkpoint-selection sequences, training saves a `_last.pt` checkpoint instead. The evaluation writes results for Path 2, Path 1+2, and the temporal LoRA oracle to `results_temporal_lora/summary_path2.csv`. Compare mean IoU and initialization recall with the [archived CSV summaries](results_summary/).
 
 ---
 
